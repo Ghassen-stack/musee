@@ -21,7 +21,7 @@ function h(tag, props = {}, ...children) {
 const salleDe = (id) => SALLES.find((s) => s.id === id);
 const badge = (o) => h("span", { class: `tag ${o.statut}` }, o.statut === "reel" ? "Historique documenté" : "Fiction prospective");
 const carte = (o) => h("a", { class: "card", href: `#/oeuvre/${o.id}`, color: salleDe(o.salle).couleur },
-  h("div", { class: "art", "aria-hidden": "true" }, salleDe(o.salle).icone), badge(o), h("h3", {}, o.titre), h("p", {}, `${o.annee} · ${o.type}`));
+  h("img", { class: "art", src: illustration(o.id), alt: "" }), badge(o), h("h3", {}, o.titre), h("p", {}, `${o.annee} · ${o.type}`));
 const grille = (liste) => liste.length ? h("div", { class: "grid" }, liste.map(carte)) : h("p", {}, "Aucune œuvre trouvée.");
 
 function lire(texte) {
@@ -48,7 +48,7 @@ function fiche(o, enVisite) {
   } }, "Copier le lien");
   const brut = `Fiche musée : ${o.titre}\nSalle : ${salleDe(o.salle).nom}\nAnnée : ${o.annee}\nStatut : ${o.statut === "reel" ? "historique documenté" : "fiction prospective"}\nRécit : ${o.recit}\nImpact : ${o.impact}\nSources : ${o.url}`;
   return h("article", { class: "card", color: salleDe(o.salle).couleur },
-    h("div", { class: "art", role: "img", "aria-label": `Illustration de la salle ${salleDe(o.salle).nom}` }, salleDe(o.salle).icone),
+    h("img", { class: "art grand", src: illustration(o.id), alt: `Illustration : ${o.titre}` }),
     badge(o), h(enVisite ? "h2" : "h1", {}, o.titre), h("p", {}, `${o.annee} · ${o.type} · ${salleDe(o.salle).nom}`),
     h("p", {}, o.recit), h("p", {}, h("strong", {}, o.statut === "reel" ? "Impact : " : "Impact imaginé : "), o.impact),
     h("p", {}, "Source : ", o.url ? h("a", { href: o.url, target: "_blank", rel: "noopener" }, o.source) : "aucune, il s'agit d'une création prospective."),
@@ -57,16 +57,17 @@ function fiche(o, enVisite) {
 }
 
 const pages = {
-  "": () => creerCiel(),
+  "": () => creerGalerie(),
+  ciel: () => creerCiel(),
   plan: () => [h("h1", {}, "Plan du musée"), h("p", {}, `${SALLES.length} salles, ${OEUVRES.length} œuvres, environ 20 minutes.`),
     h("div", { class: "grid" }, SALLES.map((s) => {
       const liste = OEUVRES.filter((o) => o.salle === s.id), vues = store.get("vues", []);
-      return h("a", { class: "card", href: `#/salle/${s.id}`, color: s.couleur }, h("div", { class: "art", "aria-hidden": "true" }, s.icone),
+      return h("a", { class: "card", href: `#/salle/${s.id}`, color: s.couleur }, h("img", { class: "art", src: illustration(liste[0].id), alt: "" }),
         h("h2", {}, s.nom), h("p", {}, `${liste.filter((o) => vues.includes(o.id)).length}/${liste.length} œuvres vues · ${liste.length} min`));
     }))],
   salle: (id) => {
     const s = salleDe(id);
-    return s && [h("h1", {}, `${s.icone} ${s.nom}`), h("p", {}, s.intro), h("div", { class: "row" }, lire(`${s.nom}. ${s.intro}`)),
+    return s && [h("h1", {}, s.nom), h("p", {}, s.intro), h("div", { class: "row" }, lire(`${s.nom}. ${s.intro}`)),
       grille(OEUVRES.filter((o) => o.salle === id).sort((a, b) => a.annee - b.annee))];
   },
   oeuvre: (id) => {
@@ -131,7 +132,9 @@ const pages = {
 let etape = null;
 function render() {
   stopCiel();
+  stopGalerie();
   const [, page = "", id] = location.hash.split("/");
+  document.body.classList.toggle("plein", page === "");
   const contenu = (Object.hasOwn(pages, page) && pages[page](id)) || [h("h1", {}, "Salle introuvable"), h("a", { href: "#/" }, "Retour à l'accueil")];
   app.replaceChildren(...contenu);
 }
