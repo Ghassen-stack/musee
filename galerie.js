@@ -8,9 +8,6 @@ function creerGalerie() {
   const scene = h("div", { class: "vue3d" }, monde);
   const panneau = h("div", { class: "panneau", "aria-live": "polite", hidden: "" });
   const nomSalle = h("p", { class: "nom-salle", role: "status" });
-  const nova = creerRobot();
-  const accueil = "Bonjour, je suis NOVA. Nous sommes en 2046. Touchez un tableau ou lancez la visite.";
-  nova.dire(accueil);
   let L = 0, H = 0, P = 0, R = 0, mur = 0;
   let angle = 0, hauteur = 0, choisi = null, glisse = null, aBouge = false, index = -1;
 
@@ -20,13 +17,12 @@ function creerGalerie() {
     OEUVRES.filter((o) => o.salle === s.id).sort((a, b) => a.annee - b.annee).forEach((o, j) => {
       const cadre = h("button", { class: `tableau ${o.statut}`, "aria-label": `${o.titre}, ${o.annee}${o.statut === "fiction" ? ", fiction" : ""}`,
         onclick: () => { if (!aBouge) ouvrir(t); } },
-        image(o.id, { alt: "", draggable: "false" }), h("span", {}, `${o.titre} · ${o.annee}`));
+        h("img", { src: illustration(o.id), alt: "", draggable: "false" }), h("span", {}, `${o.titre} · ${o.annee}`));
       const t = { o, s, mur: i, place: j - 1, cadre };
       cadre.onfocus = () => { if (!choisi && cadre.matches(":focus-visible")) tourner(i); };
       tableaux.push(t);
       paroi.append(cadre);
     });
-    for (let k = 0; k < 10; k++) paroi.append(h("i", { class: "capsule", "aria-hidden": "true", style: `left:${k < 5 ? 2 + k * 3.2 : 85 + (k - 5) * 3.2}%;top:${90 + (k * 67) % 250}px;animation-delay:-${k * .7}s` }));
     monde.append(paroi);
     return paroi;
   });
@@ -79,10 +75,9 @@ function creerGalerie() {
     tableaux.forEach((u) => u.cadre.classList.toggle("choisi", u === t));
     const o = t.o;
     panneau.hidden = false;
-    nova.dire(`${o.statut === "fiction" ? "Imaginons ensemble" : "Ceci a vraiment eu lieu"} : ${o.titre}, ${o.annee}.`);
     panneau.replaceChildren(
       h("button", { class: "fermer", "aria-label": "Fermer", onclick: fermer }, "✕"),
-      badge(o), h("h2", {}, o.titre), image(o.id, { class: "art", alt: "" }), credit(o.id), h("p", {}, `${o.annee} · ${t.s.nom}`), h("p", {}, o.recit),
+      badge(o), h("h2", {}, o.titre), h("p", {}, `${o.annee} · ${t.s.nom}`), h("p", {}, o.recit),
       h("p", {}, h("strong", {}, o.statut === "reel" ? "Impact : " : "Impact imaginé : "), o.impact),
       h("div", { class: "row" }, lire(`${o.titre}. ${o.statut === "fiction" ? "Fiction prospective. " : ""}${o.recit} ${o.impact}`),
         h("a", { class: "btn", href: `#/oeuvre/${o.id}` }, "Fiche et source"),
@@ -91,7 +86,7 @@ function creerGalerie() {
   }
   function fermer() {
     if (!choisi) return;
-    choisi = null; panneau.hidden = true; nova.dire(accueil);
+    choisi = null; panneau.hidden = true;
     tableaux.forEach((u) => u.cadre.classList.remove("choisi"));
     if ("speechSynthesis" in window) speechSynthesis.cancel();
     placer();
@@ -120,10 +115,10 @@ function creerGalerie() {
   observateur.observe(scene);
   stopGalerie = () => { document.removeEventListener("keydown", touches); observateur.disconnect(); stopGalerie = () => {}; };
 
-  return [h("section", { class: "galerie" }, scene, nova.noeud, panneau,
+  return [h("section", { class: "galerie" }, scene, panneau,
     h("div", { class: "titre3d" }, h("h1", {}, "Musée des réussites · 2046"), h("p", {}, "Glissez pour tourner, cliquez sur un tableau.")),
     h("div", { class: "commandes" },
       h("button", { "aria-label": "Salle précédente", onclick: () => tourner(Math.round(angle / 60) - 1) }, "←"), nomSalle,
       h("button", { "aria-label": "Salle suivante", onclick: () => tourner(Math.round(angle / 60) + 1) }, "→"),
-      h("button", { class: "primary", onclick: () => ouvrir(tableaux[0]) }, "Visite avec NOVA")))];
+      h("button", { class: "primary", onclick: () => ouvrir(tableaux[0]) }, "Visite automatique")))];
 }
