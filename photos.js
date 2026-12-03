@@ -6,6 +6,7 @@ const ARTICLES = {
   paris: "2015 United Nations Climate Change Conference", kigali: "Kigali", webb: "James Webb Space Telescope",
   ingenuity: "Ingenuity (helicopter)", odd: "Headquarters of the United Nations", marrakech: "Braille",
   foldscope: "Foldscope", ooho: "Seaweed",
+  terre: "The Blue Marble", // panorama de la page Ciel
 };
 const API = "https://en.wikipedia.org/w/api.php?format=json&formatversion=2&origin=*&action=query";
 const PHOTOS = {};
@@ -33,6 +34,7 @@ async function chargerPhotos() {
     const nom = page.title.replace(/^File:/, "").replaceAll(" ", "_");
     liste.filter((p) => p.fichier === nom).forEach((p) => { p.auteur = texteSeul(meta?.Artist?.value); p.licence = meta?.LicenseShortName?.value || ""; });
   }
+  appliquerPhotos();
 }
 
 const imageDe = (id) => PHOTOS[id]?.url || illustration(id);
@@ -43,6 +45,8 @@ function image(id, attributs) {
   return img;
 }
 function appliquerPhotos() {
+  document.querySelectorAll(".credit-terre").forEach((bloc) => { if (PHOTOS.terre) bloc.replaceChildren(credit("terre")); });
+  if (PHOTOS.terre) document.documentElement.style.setProperty("--terre", `url("${encodeURI(decodeURI(PHOTOS.terre.url))}")`);
   document.querySelectorAll("img[data-oeuvre]").forEach((img) => { img.src = imageDe(img.dataset.oeuvre); });
 }
 function credit(id) {

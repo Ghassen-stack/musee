@@ -141,6 +141,7 @@ function creerCiel() {
       h("button", { class: "primary", onclick: () => etape(0) }, "✨ Voyager d'étoile en étoile")),
       h("div", { class: "scene" }, canvas, panneau),
       h("div", { class: "temps" }, bouton, anneeTexte, curseur, epoque),
+      h("div", { class: "credit-terre" }),
       h("p", { class: "legende" }, "● étoile pleine : fait documenté · ◌ étoile en pointillés : fiction prospective")),
     h("h2", {}, "Et vous, quelle réussite rêvez-vous ?"), h("p", {}, "Votre étoile reste dans ce navigateur uniquement."), formulaire,
     h("details", {}, h("summary", {}, "Toutes les étoiles en liste (accès clavier)"), liste),
