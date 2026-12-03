@@ -2,6 +2,7 @@
 
 Sujet national, Nuit de l'Info 2026. Site statique en HTML, CSS et JavaScript, sans dépendance.
 
+- Accueil « Constellation de l'Humanité » : ciel interactif, frise 2006–2046, voyage guidé, étoile du visiteur
 - 6 salles, 18 œuvres : 12 historiques avec source, 6 fictions signalées
 - Visite guidée reprenable, exposition éphémère, collection insolite
 - Recherche et filtres, favoris locaux, partage par lien, quiz

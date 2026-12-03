@@ -57,10 +57,7 @@ function fiche(o, enVisite) {
 }
 
 const pages = {
-  "": () => [h("h1", {}, "2006–2046 : les réussites de l'Humanité"),
-    h("p", {}, "Nous sommes en 2046. Entrez, regardez ce que nous avons réussi ensemble, puis imaginez la suite. Les faits sont sourcés, les futurs sont signalés."),
-    h("div", { class: "row" }, h("a", { class: "btn primary", href: "#/visite" }, "Commencer la visite"), h("a", { class: "btn", href: "#/plan" }, "Voir le plan")),
-    h("h2", {}, "Œuvre vedette"), h("div", { class: "grid" }, carte(OEUVRES.find((o) => o.id === "webb")))],
+  "": () => creerCiel(),
   plan: () => [h("h1", {}, "Plan du musée"), h("p", {}, `${SALLES.length} salles, ${OEUVRES.length} œuvres, environ 20 minutes.`),
     h("div", { class: "grid" }, SALLES.map((s) => {
       const liste = OEUVRES.filter((o) => o.salle === s.id), vues = store.get("vues", []);
@@ -133,6 +130,7 @@ const pages = {
 
 let etape = null;
 function render() {
+  stopCiel();
   const [, page = "", id] = location.hash.split("/");
   const contenu = (Object.hasOwn(pages, page) && pages[page](id)) || [h("h1", {}, "Salle introuvable"), h("a", { href: "#/" }, "Retour à l'accueil")];
   app.replaceChildren(...contenu);
