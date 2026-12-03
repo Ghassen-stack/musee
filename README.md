@@ -16,3 +16,5 @@ Settings > Pages > Deploy from a branch > `main` / `(root)`.
 
 ## DocAgent
 Renseigner `DOCAGENT_URL` dans `data.js` pour afficher « Analyser avec DocAgent » sur chaque fiche.
+
+Nuit de l'Info 2026
