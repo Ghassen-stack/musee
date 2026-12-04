@@ -62,3 +62,8 @@ Ouvrir le site public, puis cliquer sur les trois boutons d'exemple :
 - Les poids sont choisis par l'équipe, non calibrés sur un corpus.
 - Conçu surtout pour le français.
 - Un mensonge bien écrit citant une fausse source peut obtenir un bon score.
+
+
+# Défi Brandak « Des designs pro dans votre appli, sans designer »
+
+Designs du pack intégrés (voir `NOTE.md`) : onboarding en 3 écrans (`assets/onb-*.webp`), état vide des favoris, bloc d'aide dans « À propos », image de partage Open Graph (`assets/og.png`), et la carte « Je participe à… » détournée en carte de visiteur (`#/carte`, `assets/qr.svg`). Code : `brandak.js` et fin de `style.css`.

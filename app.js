@@ -22,7 +22,7 @@ const salleDe = (id) => SALLES.find((s) => s.id === id);
 const badge = (o) => h("span", { class: `tag ${o.statut}` }, o.statut === "reel" ? "Historique documenté" : "Fiction prospective");
 const carte = (o) => h("a", { class: "card", href: `#/oeuvre/${o.id}`, color: salleDe(o.salle).couleur },
   image(o.id, { class: "art", alt: "" }), badge(o), h("h3", {}, o.titre), h("p", {}, `${o.annee} · ${o.type}`));
-const grille = (liste) => liste.length ? h("div", { class: "grid" }, liste.map(carte)) : h("p", {}, "Aucune œuvre trouvée.");
+const grille = (liste) => liste.length ? h("div", { class: "grid" }, liste.map(carte)) : etatVide("Aucune œuvre trouvée", "Essayez un autre mot-clé ou retirez un filtre.", null, null, "assets/vide-recherche.svg");
 
 function lire(texte) {
   if (!("speechSynthesis" in window)) return null;
@@ -63,11 +63,11 @@ const pages = {
     h("div", { class: "grid" }, SALLES.map((s) => {
       const liste = OEUVRES.filter((o) => o.salle === s.id), vues = store.get("vues", []);
       return h("a", { class: "card", href: `#/salle/${s.id}`, color: s.couleur }, image(liste[0].id, { class: "art", alt: "" }),
-        h("h2", {}, s.nom), h("p", {}, `${liste.filter((o) => vues.includes(o.id)).length}/${liste.length} œuvres vues · ${liste.length} min`));
+        h("h2", { class: "avec-icone" }, iconeSalle(s.id), s.nom), h("p", {}, `${liste.filter((o) => vues.includes(o.id)).length}/${liste.length} œuvres vues · ${liste.length} min`));
     }))],
   salle: (id) => {
     const s = salleDe(id);
-    return s && [h("h1", {}, s.nom), h("p", {}, s.intro), h("div", { class: "row" }, lire(`${s.nom}. ${s.intro}`)),
+    return s && [h("h1", { class: "avec-icone" }, iconeSalle(s.id), s.nom), h("p", {}, s.intro), h("div", { class: "row" }, lire(`${s.nom}. ${s.intro}`)),
       grille(OEUVRES.filter((o) => o.salle === id).sort((a, b) => a.annee - b.annee))];
   },
   oeuvre: (id) => {
@@ -111,13 +111,16 @@ const pages = {
       choix("type", "Tous les types", [...new Set(OEUVRES.map((o) => o.type))].map((t) => [t, t])),
       choix("periode", "Toutes les périodes", [["passe", "2006–2026"], ["futur", "2027–2046"]])), resultats];
   },
-  favoris: () => [h("h1", {}, "Mes favoris"), h("p", {}, "Enregistrés uniquement dans ce navigateur."), grille(OEUVRES.filter((o) => favoris.includes(o.id)))],
+  favoris: () => [h("h1", {}, "Mes favoris"), h("p", {}, "Enregistrés uniquement dans ce navigateur."),
+    favoris.length ? grille(OEUVRES.filter((o) => favoris.includes(o.id)))
+      : etatVide("Aucun favori pour l'instant", "Ouvrez une œuvre et touchez « Ajouter aux favoris » pour la garder ici.", "Explorer la galerie", "#/")],
+  carte: () => pageCarte(),
   quiz: () => {
     const score = h("p", { role: "status" });
     const form = h("form", { onsubmit: (e) => {
       e.preventDefault();
       const justes = QUIZ.filter((q, i) => new FormData(form).get(`q${i}`) === String(q[2])).length;
-      score.textContent = `Score : ${justes}/${QUIZ.length}. Réponses : ${QUIZ.map((q) => q[1][q[2]]).join(", ")}.`;
+      score.replaceChildren(badgeQuiz(), h("span", {}, `Score : ${justes}/${QUIZ.length}. Réponses : ${QUIZ.map((q) => q[1][q[2]]).join(", ")}.`));
     } }, QUIZ.map(([question, reponses], i) => h("fieldset", {}, h("legend", {}, question),
       reponses.map((r, j) => h("label", { class: "row" }, h("input", { type: "radio", name: `q${i}`, value: j }), r)))),
       h("button", { class: "primary" }, "Valider"));
@@ -127,7 +130,8 @@ const pages = {
   apropos: () => [h("h1", {}, "À propos et accessibilité"),
     h("p", {}, "Les œuvres « Historique documenté » renvoient à une source. Les œuvres « Fiction prospective » sont imaginées et ne prédisent rien."),
     h("p", {}, "Navigation au clavier, bouton de contraste, lecture audio par la voix du navigateur, animations réduites si votre système le demande."),
-    h("p", {}, "Aucun compte ni suivi. Favoris et progression restent dans votre navigateur.")],
+    h("p", {}, "Aucun compte ni suivi. Favoris et progression restent dans votre navigateur."),
+    aideBrandak()],
 };
 
 let etape = null;
@@ -144,3 +148,4 @@ window.addEventListener("hashchange", () => { if ("speechSynthesis" in window) s
 document.getElementById("skip").onclick = (e) => { e.preventDefault(); app.focus(); };
 document.getElementById("contrast").onclick = (e) => e.target.setAttribute("aria-pressed", document.body.classList.toggle("high"));
 render();
+onboardingSiNouveau();
