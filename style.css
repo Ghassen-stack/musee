@@ -77,3 +77,4 @@ body.plein main{max-width:none;padding:0}body.plein footer{display:none}
 /* Panorama de la Terre (photo libre chargée depuis Wikipédia) */
 .ciel .scene{background:var(--terre,none) center 100%/auto 70% no-repeat;border-radius:14px}
 .credit-terre .credit{color:#cbd5e1;text-align:center}
+.verdict{--c:#b45309;margin-top:1rem}.verdict.fiable{--c:#15803d}.verdict.trompeur{--c:#b91c1c}textarea{width:100%;font:inherit;padding:.7rem;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}meter{width:100%}

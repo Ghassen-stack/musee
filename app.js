@@ -123,6 +123,7 @@ const pages = {
       h("button", { class: "primary" }, "Valider"));
     return [h("h1", {}, "Quiz du visiteur"), form, score];
   },
+  intox: () => pageIntox(),
   apropos: () => [h("h1", {}, "À propos et accessibilité"),
     h("p", {}, "Les œuvres « Historique documenté » renvoient à une source. Les œuvres « Fiction prospective » sont imaginées et ne prédisent rien."),
     h("p", {}, "Navigation au clavier, bouton de contraste, lecture audio par la voix du navigateur, animations réduites si votre système le demande."),
