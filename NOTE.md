@@ -44,4 +44,4 @@ Le code d'intégration (`brandak.js`), le QR code de l'adresse du musée, et le 
 
 Nous avons aussi dessiné, dans le même style que le pack (bleu, marine, or, coins arrondis), quelques éléments qui ne sont **pas** des designs Brandak : les icônes rondes des 6 salles (plan et pages de salle), l'écran « aucune œuvre trouvée » de la recherche, le badge de fin de quiz, et deux visuels pour LinkedIn.
 
-*Équipe : à compléter avec les noms de l'équipe. Brandak : https://brandak.app/*
+*Équipe : EPI_IGA. Brandak : https://brandak.app/*
