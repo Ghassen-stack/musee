@@ -5,7 +5,7 @@ const CRITERES = [
   ["Date précise", +8, /\b(\d{1,2}(er)? (janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre) \d{4}|\d{1,2}\/\d{1,2}\/\d{4})\b/i, "Une date précise peut être contrôlée."],
   ["Formulation nuancée", +7, /(environ|selon|d'après|suggère|pourrait|une étude|à confirmer|estimation)/i, "L'auteur attribue ou nuance ses propos."],
   ["Vocabulaire sensationnaliste", -20, /(incroyable|choquant|scandale|miracle|secret|on vous cache|révolutionnaire|hallucinant|URGENT)/i, "L'émotion remplace souvent la preuve."],
-  ["Affirmation absolue", -12, /(100 ?%|\btoujours\b|\bjamais\b|tout le monde|\bprouvé\b|sans aucun doute|\bguérit tou)/i, "Peu de faits sont absolus."],
+  ["Affirmation absolue", -12, /(100 ?%|\btoujours\b|\bjamais\b|tout le monde|\bprouvé\b|sans aucun doute|\bguérit tou(?:tes|te|s|t)?)/i, "Peu de faits sont absolus."],
   ["Pression pour partager", -18, /(partagez|faites tourner|avant (qu'il|que ce) soit (supprimé|censuré)|transférez)/i, "Procédé fréquent des rumeurs."],
   ["Source anonyme", -12, /(des experts|des scientifiques|on dit que|il paraît|une personne proche|certains disent)/i, "Impossible de remonter à l'auteur."],
   ["Ponctuation ou majuscules excessives", -8, /([!?]{2,}|\b[A-ZÀ-Ý]{4,}\b[ ,]+\b[A-ZÀ-Ý]{4,}\b)/, "Mise en forme qui cherche à alarmer."],
